@@ -14,6 +14,7 @@ import {
 } from "./transactions.js";
 
 let db = null;
+let editingTransactionId = null;
 
 const rupiah = (value) =>
   new Intl.NumberFormat("id-ID", {
