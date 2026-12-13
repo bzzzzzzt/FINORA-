@@ -114,6 +114,8 @@ editButton.type = "button";
 editButton.addEventListener("click", () => {
   editingTransactionId = item.id;
 
+  setEditMode(true);
+
   document.getElementById("type").value = item.type;
   document.getElementById("description").value = item.description;
   document.getElementById("amount").value = item.amount;
