@@ -244,6 +244,16 @@ document.getElementById("importButton")
     document.getElementById("transactionForm")
       .addEventListener("submit", handleFormSubmit);
 
+    document.getElementById("cancelEditButton")
+  .addEventListener("click", () => {
+    editingTransactionId = null;
+
+    document.getElementById("transactionForm").reset();
+    document.getElementById("date").value = getToday();
+
+    setEditMode(false);
+  });
+
     await renderTransactions();
 
     status.textContent = "Penyimpanan lokal aktif.";
