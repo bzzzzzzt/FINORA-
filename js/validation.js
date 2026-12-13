@@ -4,6 +4,18 @@ const VALID_TYPES = ["income", "expense"];
 export function validateTransaction(data) {
   const errors = [];
 
+ // Validasi struktur data
+  if (
+    data === null ||
+    typeof data !== "object" ||
+    Array.isArray(data)
+  ) {
+    return {
+      valid: false,
+      errors: ["Format data transaksi tidak valid."]
+    };
+  }
+  
   // Validasi jenis transaksi
   if (!VALID_TYPES.includes(data.type)) {
     errors.push("Jenis transaksi tidak valid.");
