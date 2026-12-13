@@ -53,6 +53,18 @@ export function addTransaction(db, data) {
   });
 }
 
+// Memperbarui transaksi
+export function updateTransaction(db, data) {
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(STORE, "readwrite");
+    const request = transaction.objectStore(STORE).put(data);
+
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+    transaction.onabort = () => reject(transaction.error);
+  });
+}
+
 // Menghapus transaksi
 export function deleteTransaction(db, id) {
   return new Promise((resolve, reject) => {
