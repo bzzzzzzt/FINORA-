@@ -143,7 +143,15 @@ async function handleFormSubmit(event) {
   };
 
   try {
-    await createTransaction(db, data);
+    if (editingTransactionId === null) {
+      await createTransaction(db, data);
+      alert("Transaksi berhasil ditambahkan.");
+    } else {
+      await editTransaction(db, editingTransactionId, data);
+      alert("Transaksi berhasil diperbarui.");
+    }
+
+    editingTransactionId = null;
 
     event.target.reset();
     document.getElementById("date").value = getToday();
