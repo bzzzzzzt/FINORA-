@@ -22,12 +22,17 @@ export function validateTransaction(data) {
   }
 
   // Validasi nama transaksi
-  if (
-    typeof data.description !== "string" ||
-    data.description.trim().length === 0
-  ) {
-    errors.push("Nama transaksi wajib diisi.");
-  }
+if (
+  typeof data.description !== "string" ||
+  data.description.trim().length === 0
+) {
+  errors.push("Nama transaksi wajib diisi.");
+}
+
+// TAMBAHKAN DI SINI
+if (data.description.length > 100) {
+  errors.push("Nama transaksi maksimal 100 karakter.");
+}
 
   // Validasi nominal
   if (
@@ -38,12 +43,17 @@ export function validateTransaction(data) {
   }
 
   // Validasi kategori
-  if (
-    typeof data.category !== "string" ||
-    data.category.trim().length === 0
-  ) {
-    errors.push("Kategori wajib diisi.");
-  }
+if (
+  typeof data.category !== "string" ||
+  data.category.trim().length === 0
+) {
+  errors.push("Kategori wajib diisi.");
+}
+
+// TAMBAHKAN DI SINI
+if (data.category.length > 50) {
+  errors.push("Kategori maksimal 50 karakter.");
+}
 
   // Validasi tanggal
   if (
