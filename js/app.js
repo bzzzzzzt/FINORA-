@@ -15,6 +15,26 @@ import {
 
 let db = null;
 let editingTransactionId = null;
+function setEditMode(isEditing) {
+  const title = document.querySelector("#transactionForm")
+    .previousElementSibling;
+
+  const submitButton = document.querySelector(
+    '#transactionForm button[type="submit"]'
+  );
+
+  const cancelButton = document.getElementById("cancelEditButton");
+
+  title.textContent = isEditing
+    ? "Edit Transaksi"
+    : "Tambah Transaksi";
+
+  submitButton.textContent = isEditing
+    ? "Simpan Perubahan"
+    : "Simpan Transaksi";
+
+  cancelButton.hidden = !isEditing;
+}
 
 const rupiah = (value) =>
   new Intl.NumberFormat("id-ID", {
