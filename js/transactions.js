@@ -2,6 +2,7 @@
 import {
   getAllTransactions,
   addTransaction,
+  updateTransaction,
   deleteTransaction
 } from "./db.js";
 
@@ -21,6 +22,36 @@ export async function createTransaction(db, data) {
   }
 
   return await addTransaction(db, data);
+}
+
+// Mengedit transaksi dengan validasi
+export async function editTransaction(db, id, data) {
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    throw new Error("ID transaksi tidak valid.");
+  }
+
+  const transactions = await getAllTransactions(db);
+
+  const existingTransaction = transactions.find(
+    item => item.id === id
+  );
+
+  if (!existingTransaction) {
+    throw new Error("Transaksi tidak ditemukan.");
+  }
+
+  const updatedData = {
+    ...data,
+    id: id
+  };
+
+  const validation = validateTransaction(updatedData);
+
+  if (!validation.valid) {
+    throw new Error(validation.errors.join("\n"));
+  }
+
+  return await updateTransaction(db, updatedData);
 }
 
 // Menghapus transaksi
