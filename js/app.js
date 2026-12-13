@@ -86,6 +86,24 @@ async function renderTransactions() {
       (item.type === "income" ? "+" : "-") +
       rupiah(item.amount);
 
+    const editButton = document.createElement("button");
+editButton.className = "edit";
+editButton.textContent = "Edit";
+editButton.type = "button";
+
+editButton.addEventListener("click", () => {
+  editingTransactionId = item.id;
+
+  document.getElementById("type").value = item.type;
+  document.getElementById("description").value = item.description;
+  document.getElementById("amount").value = item.amount;
+  document.getElementById("category").value = item.category;
+  document.getElementById("date").value = item.date;
+
+  document.getElementById("transactionForm")
+    .scrollIntoView({ behavior: "smooth", block: "center" });
+});
+    
     const button = document.createElement("button");
     button.className = "delete";
     button.textContent = "Hapus";
@@ -102,7 +120,12 @@ async function renderTransactions() {
       }
     });
 
-    right.append(value, document.createElement("br"), button);
+    right.append(
+  value,
+  document.createElement("br"),
+  editButton,
+  button
+);
     row.append(info, right);
     container.append(row);
   }
