@@ -9,6 +9,7 @@ import {
 import {
   loadTransactions,
   createTransaction,
+  editTransaction,
   removeTransaction
 } from "./transactions.js";
 
