@@ -175,6 +175,8 @@ async function handleFormSubmit(event) {
 
     editingTransactionId = null;
 
+    setEditMode(false);
+
     event.target.reset();
     document.getElementById("date").value = getToday();
 
